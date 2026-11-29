@@ -151,6 +151,24 @@ services:
       #    Environment NU e de ajuns, variabila trebuie enumerată și aici.
       BANK_IBAN: ${BANK_IBAN:-}
       BANK_NAME: ${BANK_NAME:-}
+      #    Conturile în plus (până la _9, cât citește lib/company/bank-account.ts)
+      #    apar toate pe pagina de „Mulțumim” și în emailuri.
+      BANK_IBAN_2: ${BANK_IBAN_2:-}
+      BANK_NAME_2: ${BANK_NAME_2:-}
+      BANK_IBAN_3: ${BANK_IBAN_3:-}
+      BANK_NAME_3: ${BANK_NAME_3:-}
+      BANK_IBAN_4: ${BANK_IBAN_4:-}
+      BANK_NAME_4: ${BANK_NAME_4:-}
+      BANK_IBAN_5: ${BANK_IBAN_5:-}
+      BANK_NAME_5: ${BANK_NAME_5:-}
+      BANK_IBAN_6: ${BANK_IBAN_6:-}
+      BANK_NAME_6: ${BANK_NAME_6:-}
+      BANK_IBAN_7: ${BANK_IBAN_7:-}
+      BANK_NAME_7: ${BANK_NAME_7:-}
+      BANK_IBAN_8: ${BANK_IBAN_8:-}
+      BANK_NAME_8: ${BANK_NAME_8:-}
+      BANK_IBAN_9: ${BANK_IBAN_9:-}
+      BANK_NAME_9: ${BANK_NAME_9:-}
       BANK_HOLDER: ${BANK_HOLDER:-}
 
       # ── Restul variabilelor citite de emailuri ──
