@@ -1,5 +1,4 @@
 import { listCartPaymentMethods } from "@lib/data/payment"
-import { getOfferPeriods } from "@lib/data/offer-periods"
 import { listProducts } from "@lib/data/products"
 import { HttpTypes } from "@medusajs/types"
 import type { GiftOffer } from "@lib/util/gifts"
@@ -23,7 +22,7 @@ export default async function ProductActionsWrapper({
   services?: HttpTypes.StoreProduct
   gifts?: GiftOffer[]
 }) {
-  const [product, paymentMethods, offerPeriods] = await Promise.all([
+  const [product, paymentMethods] = await Promise.all([
     listProducts({
       queryParams: { id: [id] },
       regionId: region.id,
@@ -31,7 +30,6 @@ export default async function ProductActionsWrapper({
     // Aceeași sursă ca în coș și checkout: nota despre TBI din cardul de rate
     // se schimbă după cum providerul e activ sau nu pe regiune.
     listCartPaymentMethods(region.id),
-    getOfferPeriods(id),
   ])
 
   if (!product) {
@@ -46,7 +44,6 @@ export default async function ProductActionsWrapper({
       warranty={warranty}
       services={services}
       gifts={gifts}
-      offerPeriods={offerPeriods}
       tbiAvailable={(paymentMethods ?? []).some((pm) =>
         pm.id.startsWith("pp_tbi")
       )}

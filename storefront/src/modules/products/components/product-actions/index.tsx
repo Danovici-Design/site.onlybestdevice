@@ -44,7 +44,6 @@ import { useParams, usePathname, useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import MobileActions from "./mobile-actions"
 import OfferStockNotice from "@modules/products/components/offer-stock-notice"
-import type { OfferPeriods } from "@lib/util/offer-period"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -58,8 +57,6 @@ type ProductActionsProps = {
   disabled?: boolean
   /** Providerul TBI e activ pe regiune — vezi product-actions-wrapper. */
   tbiAvailable?: boolean
-  /** Perioada reducerii pe variantă, pentru „În limita stocului disponibil". */
-  offerPeriods?: OfferPeriods
 }
 
 const optionsAsKeymap = (
@@ -79,7 +76,6 @@ export default function ProductActions({
   gifts = [],
   disabled,
   tbiAvailable = false,
-  offerPeriods = {},
 }: ProductActionsProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -266,10 +262,6 @@ export default function ProductActions({
   })
   const selectedPrice = selectedVariant ? variantPrice : cheapestPrice
   const onSale = selectedPrice?.price_type === "sale"
-  // Perioada variantei alese; fără alegere, a primei variante reduse.
-  const offerPeriod = selectedVariant
-    ? offerPeriods[selectedVariant.id]
-    : Object.values(offerPeriods)[0]
   // Doar la reducerea reală (preț tăiat), nu și la produsele bifate „Ofertă
   // specială" la preț întreg: mențiunea ține de prețul promoțional.
   const showOfferNotice = onSale
@@ -432,7 +424,13 @@ export default function ProductActions({
 
                 {/* Anunțul unei oferte trebuie să spună că e în limita
                     stocului; perioada se deschide la click. */}
-                {showOfferNotice && <OfferStockNotice period={offerPeriod} />}
+                {showOfferNotice && (
+                  <OfferStockNotice
+                    key={product.id}
+                    productId={product.id}
+                    variantId={selectedVariant?.id}
+                  />
+                )}
               </div>
 
               {/* Separatorul și blocul de rate stau într-un singur flex item, ca
